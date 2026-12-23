@@ -306,10 +306,10 @@ export const seedPublications: Array<{ year: number; title: string; outlet: stri
 ];
 
 export const seedSettings = {
-  email: "contact@redfacade.com",
-  projectsEmail: "projects@redfacade.com",
-  phone: "+971 50 582 8605",
-  location: "United Arab Emirates",
+  email: "projects@redfacade.com",
+  projectsEmail: "",
+  phone: "",
+  location: "Philippines",
   linkedinUrl: "",
   notifyEmail: "",
 };

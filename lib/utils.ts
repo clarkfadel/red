@@ -26,7 +26,7 @@ export function formatDate(date: Date) {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: DISPLAY_TIME_ZONE }).format(date);
 }
 
-/** "+971 50 582 8605" -> "tel:+971505828605" */
+/** "+971 50 000 0000" -> "tel:+971500000000" */
 export function telHref(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
