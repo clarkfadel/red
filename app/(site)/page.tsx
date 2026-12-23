@@ -149,13 +149,14 @@ export default async function HomePage() {
       {/* Leadership teaser */}
       <section className="shell py-20 sm:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="relative aspect-[4/3] overflow-hidden border border-line bg-white lg:col-span-5">
+          <div className="lg:col-span-5">
             <Image
-              src="/images/work/classical-study.jpg"
-              alt="Hand sketch: classical architectural study by Crisanto Fadel"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-contain p-6"
+              src={leader.photo}
+              alt={`Portrait of ${leader.name}`}
+              width={906}
+              height={906}
+              sizes="(min-width: 1024px) 30rem, (min-width: 640px) 28rem, 100vw"
+              className="w-full max-w-md border-b-[6px] border-red lg:max-w-none"
             />
           </div>
           <div className="lg:col-span-7 lg:pl-8">
@@ -171,7 +172,7 @@ export default async function HomePage() {
             </ul>
             <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-muted">{leader.bio[0]}</p>
             <Link href="/about" className="link-arrow mt-8">
-              About RED and our team <ArrowRight size={16} />
+              About RED and its leadership <ArrowRight size={16} />
             </Link>
           </div>
         </div>

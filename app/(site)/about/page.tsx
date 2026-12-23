@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Gallery } from "@/components/site/Gallery";
 import { OrgCharts } from "@/components/site/OrgCharts";
@@ -43,15 +44,16 @@ export default function AboutPage() {
 
       <section id="leadership" className="scroll-mt-24 bg-paper-2">
         <div className="shell grid gap-12 py-16 sm:py-24 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
             <p className="eyebrow">Leadership</p>
-            <div className="mt-6 flex aspect-square max-w-xs items-end bg-ink p-6 text-white">
-              <div>
-                <span aria-hidden className="block text-7xl font-bold tracking-[-0.05em] text-red">CF</span>
-                <p className="mt-3 text-lg font-bold">{leader.name}</p>
-                <p className="text-sm text-white/70">{leader.title}</p>
-              </div>
-            </div>
+            <Image
+              src={leader.photo}
+              alt={`Portrait of ${leader.name}`}
+              width={906}
+              height={906}
+              sizes="(min-width: 1024px) 24rem, 20rem"
+              className="mt-6 w-full max-w-xs border-b-[6px] border-red lg:max-w-none"
+            />
           </div>
           <div className="lg:col-span-8">
             <h2 className="section-title">{leader.name}</h2>
@@ -70,6 +72,37 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              <div>
+                <h3 className="text-sm font-bold tracking-wide uppercase">Education</h3>
+                <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-ink-2">
+                  {leader.education.map((e) => (
+                    <li key={e}>{e}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-sm font-bold tracking-wide uppercase">Regional experience</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-2">{leader.regions}</p>
+              </div>
+            </div>
+            <h3 className="mt-10 text-sm font-bold tracking-wide uppercase">Recent roles</h3>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {leader.recentRoles.map((r) => (
+                <li key={r.project} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[14rem_1fr]">
+                  <div>
+                    <p className="font-bold">{r.project}</p>
+                    <p className="text-sm text-muted">
+                      {r.place}, {r.period}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-ink-2">{r.role}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{r.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
             <h3 className="mt-10 text-sm font-bold tracking-wide uppercase">Projects involved</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {leader.involvement.map((p) => (

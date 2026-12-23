@@ -209,18 +209,57 @@ export const orgCharts: OrgChart[] = [
 
 export const leader = {
   name: "Crisanto Fadel",
-  title: "Façade Specialist · Project Manager",
+  title: "Lead Façade Consultant · Project Director",
+  photo: "/images/team/crisanto-fadel.jpg",
+  regions: "Middle East, Asia, Europe, North America and East Africa",
   credentials: [
     { short: "MCIBSE", long: "Member, Chartered Institution of Building Services Engineers" },
     { short: "MSFE", long: "Member, Society of Façade Engineers" },
     { short: "Assoc. AIA", long: "Associate, American Institute of Architects" },
-    { short: "MBA", long: "Master of Business Administration" },
-    { short: "PMP", long: "Project Management Professional" },
+    { short: "PMP", long: "Project Management Professional; member of the PMI UAE Chapter" },
     { short: "LEED AP BD+C", long: "LEED Accredited Professional, Building Design + Construction" },
+    { short: "LEED GA", long: "LEED Green Associate" },
+  ],
+  education: [
+    "Master of Business Administration (MBA)",
+    "Master of Program Management",
+    "B.S. Architecture",
+    "B.S. Civil Engineering",
   ],
   bio: [
     "Crisanto Fadel is a designer, engineer, consultant and project manager with more than 20 years of professional experience in the façade engineering and construction industry. He has designed and managed some of the world's most iconic and complex façade projects, bringing together technical expertise, leadership and project management.",
     "He holds an MBA and is certified in PMP and LEED AP. He is an Associate of the American Institute of Architects (AIA) and a Member of the Society of Façade Engineers (MSFE). His understanding of façade systems, materials, structural systems, energy efficiency and international building codes lets him deliver innovation, quality and efficiency on every project.",
+    "His work runs from concept through tender and construction support. He specialises in envelope performance, structural and building physics coordination, specification, system validation, complex glazing, mock-up testing and practical site delivery.",
+  ],
+  recentRoles: [
+    {
+      project: "Bishoftu International Airport",
+      place: "Ethiopia",
+      period: "2025",
+      role: "Senior Façade Consultant",
+      text: "Engineering leadership, system strategy and technical review for a major terminal, roof and canopies.",
+    },
+    {
+      project: "DIFC Zabeel Phase 1",
+      place: "UAE",
+      period: "2024",
+      role: "Façade engineering and technical support",
+      text: "Concept strategy, typology validation, performance criteria and maintainability for a mixed-use district.",
+    },
+    {
+      project: "Trojena Slope Residences",
+      place: "KSA",
+      period: "2023",
+      role: "Façade engineering support",
+      text: "System strategy, criteria, preliminary structural, thermal and acoustic review for a mountain hotel and residences.",
+    },
+    {
+      project: "KL-118 Tower",
+      place: "Malaysia",
+      period: "2016–2022",
+      role: "Project Design Manager",
+      text: "Design leadership, system validation, design risk and site coordination for the unitised curtain wall.",
+    },
   ],
   involvement: [
     "Burj Khalifa, Dubai",
