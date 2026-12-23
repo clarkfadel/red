@@ -27,7 +27,7 @@ npm run dev                 # http://localhost:3000, admin at http://localhost:3
 |---|---|---|
 | `DATABASE_URL` | yes | PostgreSQL connection string |
 | `SESSION_SECRET` | yes | Random string, 32+ characters, signs admin sessions |
-| `SITE_URL` | yes in production | Public address, e.g. `https://www.redfacade.com` (sitemap, link previews, alert emails) |
+| `SITE_URL` | yes in production | Public address: `https://redfacade.com` (sitemap, link previews, alert emails) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | for `db:seed` | First admin account. Change the password in Admin → Account after the first sign-in |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | optional | Email alert for every new enquiry. Without them, enquiries still appear in the admin |
 
@@ -37,13 +37,32 @@ For Gmail alerts: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=<the G
 
 The build prerenders the public pages from the database, so **`DATABASE_URL` must be reachable during `npm run build`**.
 
+**Production (redfacade.com, on the skyvia server)**
+
+| What | Where |
+|---|---|
+| Code | `/var/www/redfacade.com` |
+| Process | pm2 `red-web`, `127.0.0.1:3030` |
+| Database | Postgres database `red`, user `red` |
+| nginx | `deploy/redfacade.com.conf` → `/etc/nginx/sites-available/redfacade.com` |
+
+To update the site:
+```bash
+ssh skyvia
+cd /var/www/redfacade.com
+git pull --ff-only
+npm ci && npm run db:deploy
+systemd-run --scope -p MemoryMax=1300M -p MemorySwapMax=1500M npm run build   # the cap protects the other sites on the server
+pm2 restart red-web
+```
+
 **Vercel + a hosted Postgres (Neon, Supabase, etc.)**
 1. Import the GitHub repo in Vercel.
 2. Add the environment variables above (Production and Preview).
 3. Run `npm run db:deploy` and `npm run db:seed` once against the production database (from your computer with that `DATABASE_URL`).
 4. Deploy. Uploaded images are stored in the database, so nothing else is needed for file storage.
 
-**Your own server (VPS)**
+**Any other server**
 ```bash
 npm ci
 npm run db:deploy && npm run db:seed
