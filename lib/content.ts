@@ -262,6 +262,9 @@ export const leader = {
     },
   ],
   involvement: [
+    "Bishoftu International Airport, Ethiopia",
+    "DIFC Zabeel Phase 1, Dubai",
+    "Trojena Slope Residences, KSA",
     "Burj Khalifa, Dubai",
     "World Trade Centre, Qatar",
     "National Library, Qatar",

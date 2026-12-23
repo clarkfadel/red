@@ -5,7 +5,7 @@ import { FormAlert, SubmitButton } from "@/components/admin/buttons";
 import { TextInput } from "@/components/admin/fields";
 import { useFormAction } from "@/components/admin/useFormAction";
 
-type Values = { email: string; phone: string; location: string; linkedinUrl: string; notifyEmail: string };
+type Values = { email: string; projectsEmail: string; phone: string; location: string; linkedinUrl: string; notifyEmail: string };
 
 export function SettingsForm({ values, mailReady }: { values: Values; mailReady: boolean }) {
   const { state, pending, onSubmit } = useFormAction(saveSettings);
@@ -18,6 +18,7 @@ export function SettingsForm({ values, mailReady }: { values: Values; mailReady:
       <fieldset className="space-y-5">
         <legend className="mb-4 text-sm font-bold tracking-wide uppercase">Shown on the website</legend>
         <TextInput label="Public email" name="email" type="email" optional defaultValue={values.email} error={e.email} />
+        <TextInput label="Projects email" name="projectsEmail" type="email" optional defaultValue={values.projectsEmail} error={e.projectsEmail} hint="For project enquiries. Left empty, only the public email is shown." />
         <TextInput label="Phone" name="phone" type="tel" optional defaultValue={values.phone} error={e.phone} hint="Include the country code, e.g. +971 50 000 0000" />
         <TextInput label="Location" name="location" optional defaultValue={values.location} error={e.location} hint="For example: Dubai, United Arab Emirates" />
         <TextInput label="LinkedIn page" name="linkedinUrl" type="url" optional defaultValue={values.linkedinUrl} error={e.linkedinUrl} placeholder="https://www.linkedin.com/…" />

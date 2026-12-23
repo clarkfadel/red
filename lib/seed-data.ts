@@ -306,7 +306,8 @@ export const seedPublications: Array<{ year: number; title: string; outlet: stri
 ];
 
 export const seedSettings = {
-  email: "crisfadel01@gmail.com",
+  email: "contact@redfacade.com",
+  projectsEmail: "projects@redfacade.com",
   phone: "+971 50 582 8605",
   location: "United Arab Emirates",
   linkedinUrl: "",

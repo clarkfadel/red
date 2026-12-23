@@ -42,6 +42,14 @@ export async function Footer() {
         <div className="md:col-span-4">
           <h2 className="text-xs font-bold tracking-[0.16em] text-white uppercase">Project enquiries</h2>
           <ul className="mt-5 space-y-3 text-[0.95rem]">
+            {settings.projectsEmail && (
+              <li>
+                <a href={`mailto:${settings.projectsEmail}`} className="inline-flex items-center gap-3 break-all hover:text-white">
+                  <Mail className="shrink-0 text-red" />
+                  {settings.projectsEmail}
+                </a>
+              </li>
+            )}
             {settings.email && (
               <li>
                 <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-3 break-all hover:text-white">

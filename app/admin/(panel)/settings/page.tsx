@@ -21,6 +21,7 @@ export default async function SettingsPage() {
         <SettingsForm
           values={{
             email: settings?.email ?? "",
+            projectsEmail: settings?.projectsEmail ?? "",
             phone: settings?.phone ?? "",
             location: settings?.location ?? "",
             linkedinUrl: settings?.linkedinUrl ?? "",

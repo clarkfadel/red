@@ -102,6 +102,7 @@ export type SiteSettings = {
   phone: string;
   location: string;
   linkedinUrl: string;
+  projectsEmail: string;
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {
@@ -115,5 +116,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     phone: source.phone,
     location: source.location,
     linkedinUrl: source.linkedinUrl,
+    projectsEmail: source.projectsEmail,
   };
 }

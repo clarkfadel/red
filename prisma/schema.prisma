@@ -8,15 +8,15 @@ datasource db {
 }
 
 model AdminUser {
-  id             String   @id @default(cuid())
-  email          String   @unique
+  id             String    @id @default(cuid())
+  email          String    @unique
   name           String
   passwordHash   String
   // Bumped on password change so every older session stops working.
-  sessionVersion Int      @default(1)
+  sessionVersion Int       @default(1)
   lastLoginAt    DateTime?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 }
 
 enum ProjectCategory {
@@ -95,30 +95,32 @@ enum EnquiryStatus {
 }
 
 model Enquiry {
-  id          String        @id @default(cuid())
-  name        String
-  email       String
-  phone       String?
-  company     String?
-  service     String?
-  location    String?
-  message     String
-  status      EnquiryStatus @default(NEW)
-  notes       String?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  service   String?
+  location  String?
+  message   String
+  status    EnquiryStatus @default(NEW)
+  notes     String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 
   @@index([status, createdAt])
 }
 
 // A single row (id = 1) with the contact details shown across the site.
 model SiteSettings {
-  id          Int      @id @default(1)
-  email       String   @default("")
-  phone       String   @default("")
-  location    String   @default("")
-  linkedinUrl String   @default("")
+  id            Int      @id @default(1)
+  email         String   @default("")
+  // Second public address, for project enquiries. Empty = not shown.
+  projectsEmail String   @default("")
+  phone         String   @default("")
+  location      String   @default("")
+  linkedinUrl   String   @default("")
   // Where alerts for new enquiries go. Empty = use `email`.
-  notifyEmail String   @default("")
-  updatedAt   DateTime @updatedAt
+  notifyEmail   String   @default("")
+  updatedAt     DateTime @updatedAt
 }

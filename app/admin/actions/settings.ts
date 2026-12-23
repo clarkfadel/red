@@ -17,6 +17,7 @@ const emailOrEmpty = (label: string) =>
 
 const schema = z.object({
   email: emailOrEmpty("Email address"),
+  projectsEmail: emailOrEmpty("Projects email"),
   phone: z
     .string()
     .trim()
@@ -35,6 +36,7 @@ export async function saveSettings(_prev: FormState, formData: FormData): Promis
   await requireAdmin();
   const parsed = schema.safeParse({
     email: text(formData, "email"),
+    projectsEmail: text(formData, "projectsEmail"),
     phone: text(formData, "phone"),
     location: text(formData, "location"),
     linkedinUrl: text(formData, "linkedinUrl"),

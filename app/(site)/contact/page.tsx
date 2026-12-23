@@ -28,13 +28,26 @@ export default async function ContactPage() {
           </p>
 
           <ul className="mt-10 space-y-5 border-t border-line pt-8">
+            {settings.projectsEmail && (
+              <li className="flex items-start gap-4">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center bg-white text-red">
+                  <Mail />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">Projects</p>
+                  <a href={`mailto:${settings.projectsEmail}`} className="font-medium break-all hover:text-red">
+                    {settings.projectsEmail}
+                  </a>
+                </div>
+              </li>
+            )}
             {settings.email && (
               <li className="flex items-start gap-4">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center bg-white text-red">
                   <Mail />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">Email</p>
+                  <p className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">{settings.projectsEmail ? "General" : "Email"}</p>
                   <a href={`mailto:${settings.email}`} className="font-medium break-all hover:text-red">
                     {settings.email}
                   </a>
